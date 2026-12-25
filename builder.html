@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kustomku Web Maker — Kustomku Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0b0f19; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Top Bar */
+    .topbar {
+      background-color: #161e31;
+      border-bottom: 1px solid #334155;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; object-fit: contain; }
+    .brand h1 { font-size: 18px; color: #facc15; }
+    .brand span { font-size: 12px; background: rgba(250, 204, 21, 0.15); color: #facc15; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    input[type="text"] {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      width: 170px;
+    }
+    input[type="text"]:focus { outline: none; border-color: #facc15; }
+
+    button {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.9; }
+    button:active { transform: scale(0.97); }
+    .btn-template { background: #334155; color: #f8fafc; }
+    .btn-tab { background: #3b82f6; color: #ffffff; }
+    .btn-download { background: #facc15; color: #0f172a; }
+
+    /* Workspace Split */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      height: calc(100vh - 60px);
+    }
+    .pane { display: flex; flex-direction: column; height: 100%; }
+    .pane-header {
+      background: #1e293b;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+    }
+    .editor-pane { border-right: 1px solid #334155; }
+    textarea {
+      flex: 1;
+      width: 100%;
+      background: #0f172a;
+      color: #38bdf8;
+      border: none;
+      padding: 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: none;
+      outline: none;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      background: #ffffff;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      body { height: auto; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; height: auto; }
+      textarea, iframe { min-height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <img src="favicon.png" alt="Logo" onerror="this.style.display='none'">
+      <h1>Kustomku Web Maker</h1>
+      <span>Tester Edition</span>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="fileName" value="web-kustomku.html" title="Nama file saat diunduh">
+      <button class="btn-template" onclick="loadTemplate()">Muat Template Awal</button>
+      <button class="btn-tab" onclick="openInNewTab()">Preview Tab Baru ↗</button>
+      <button class="btn-download" onclick="downloadHTML()">⬇ Download .HTML</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- Kolom Kiri: Editor Kode -->
+    <div class="pane editor-pane">
+      <div class="pane-header">
+        <span>KODE HTML / CSS / JS</span>
+        <span>Ketik di bawah, hasil otomatis muncul ➔</span>
+      </div>
+      <textarea id="codeEditor" spellcheck="false" oninput="updatePreview()"></textarea>
+    </div>
+
+    <!-- Kolom Kanan: Live Preview -->
+    <div class="pane">
+      <div class="pane-header">
+        <span>HASIL WEB (LIVE PREVIEW)</span>
+        <span style="color: #4ade80;">● Aktif</span>
+      </div>
+      <iframe id="previewFrame"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const defaultCode = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Buatanku di Kustomku Labs</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .box {
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Halo, ini Web Buatanku! 🚀</h1>
+    <p>Dibuat langsung menggunakan Kustomku Web Maker.</p>
+    <button onclick="alert('Mantap! Web kamu berhasil jalan!')">Klik Aku</button>
+  </div>
+</body>
+</html>`;
+
+    const editor = document.getElementById('codeEditor');
+    const preview = document.getElementById('previewFrame');
+
+    function updatePreview() {
+      preview.srcdoc = editor.value;
+    }
+
+    function loadTemplate() {
+      if (confirm('Ganti isi editor dengan template awal?')) {
+        editor.value = defaultCode;
+        updatePreview();
+      }
+    }
+
+    function openInNewTab() {
+      const blob = new Blob([editor.value], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    }
+
+    function downloadHTML() {
+      let name = document.getElementById('fileName').value.trim() || 'web-kustomku.html';
+      if (!name.endsWith('.html')) name += '.html';
+      const blob = new Blob([editor.value], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+    }
+
+    // Jalankan pertama kali saat dibuka
+    editor.value = defaultCode;
+    updatePreview();
+  </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kustomku Labs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background-color: #0b0f19;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .container { max-width: 680px; width: 100%; margin: 0 auto; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 20px;
+    }
+    header img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #1e293b;
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+    }
+    header h1 { font-size: 28px; color: #facc15; letter-spacing: 0.5px; }
+    header p { color: #94a3b8; font-size: 14px; margin-top: 4px; }
+
+    /* Kartu Aplikasi */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background-color: #161e31;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover, .card:focus { transform: translateY(-4px); border-color: #facc15; outline: none; }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .icon { font-size: 32px; }
+    .card h2 { font-size: 20px; color: #f8fafc; }
+    .card p { font-size: 14px; color: #94a3b8; line-height: 1.5; }
+    .badge {
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 600;
+      color: #facc15;
+      background: rgba(250, 204, 21, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Banner Pemisah ala YouTube Labs */
+    .ticker {
+      margin: 32px 0;
+      padding: 10px 0;
+      border-top: 1px solid #1e293b;
+      border-bottom: 1px solid #1e293b;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Section Kustocharts Tester */
+    .labs-box {
+      background: radial-gradient(circle at top, #1e1b4b 0%, #111827 100%);
+      border: 1px solid #3730a3;
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(79, 70, 229, 0.15);
+    }
+    .labs-box h2 {
+      font-size: 26px;
+      color: #ffffff;
+      margin-bottom: 18px;
+      letter-spacing: -0.3px;
+    }
+    .btn-join {
+      display: inline-block;
+      background-color: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-join:hover {
+      background-color: #fde047;
+      transform: scale(1.03);
+    }
+
+    /* Panduan Join */
+    .guide-box {
+      margin-top: 28px;
+      background-color: rgba(15, 23, 42, 0.7);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: left;
+    }
+    .guide-box h3 {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .guide-box ol {
+      padding-left: 20px;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .guide-box li strong { color: #f8fafc; }
+
+    /* Note Kecil */
+    .availability-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 13px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Portal -->
+    <header>
+      <img src="favicon.png" alt="Logo Kustomku Labs" onerror="this.style.display='none'">
+      <div>
+        <h1>Kustomku Labs</h1>
+        <p>Portal eksperimen web buatan sendiri.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="cards-list">
+        <!-- Kartu 1: Catur Kustomku -->
+        <a class="card" href="https://prof-rafs.github.io/Catur-Kustom-2/" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="icon">♟️</span>
+            <h2>Catur Kustomku</h2>
+          </div>
+          <p>Main catur lokal 2 pemain di layar lebar, lengkap dengan navigasi remot 6-7-0-1-2.</p>
+          <span class="badge">Buka Catur Kustomku (Tab Baru) ↗</span>
+        </a>
+
+        <!-- Kartu 2: Kustomku Web Maker -->
+        <a class="card" href="builder.html" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="icon">🛠️</span>
+            <h2>Kustomku Web Maker</h2>
+          </div>
+          <p>Editor HTML/CSS/JS dengan live preview untuk bikin dan download web sendiri (khusus tester & admin).</p>
+          <span class="badge">Buka Web Maker (Tab Baru) ↗</span>
+        </a>
+      </div>
+
+      <!-- Pemisah ala YouTube Labs -->
+      <div class="ticker">✦ THE LABS EXPERIENCE ✦ KUSTOMKU LABS ✦</div>
+
+      <!-- Bagian Bawah: Join Kustocharts -->
+      <section class="labs-box">
+        <h2>Join Kustocharts To Be A Tester!</h2>
+        
+        <a class="btn-join" href="https://docs.google.com/forms/d/e/1FAIpQLSdR0G4e95Q4swRbkkVG8CGBarJ-LSdQkZTWUJyl3lQNkNd1Jg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+          Join Kustocharts
+        </a>
+
+        <!-- Panduan Cara Join -->
+        <div class="guide-box">
+          <h3>📋 Panduan Cara Join Kustocharts:</h3>
+          <ol>
+            <li>Klik tombol <strong>Join Kustocharts</strong> di atas untuk membuka formulir pendaftaran tester di tab baru.</li>
+            <li>Centang kotak <strong>Saya bukan robot</strong> dan isi alasan kenapa kamu ingin mengikuti Kustocharts.</li>
+            <li>Setelah disetujui admin <strong>Kustomku Labs</strong>, kamu bisa memakai <strong>Kustomku Web Maker</strong> untuk membuat halaman webmu sendiri!</li>
+          </ol>
+        </div>
+
+        <!-- Tulisan Kecil di Bawah -->
+        <p class="availability-note">Kustomku Labs is only available in Indonesian for now</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    &copy; 2026 Kustomku Labs
+  </footer>
+</body>
+</html>
