@@ -9,7 +9,76 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background-color: #0b0f19; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Top Bar */
+    /* Layar Kunci Jika Belum Join */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background-color: #0b0f19;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      background: radial-gradient(circle at top, #1e1b4b 0%, #111827 100%);
+      border: 1px solid #3730a3;
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(79, 70, 229, 0.2);
+    }
+    .lock-icon { font-size: 48px; margin-bottom: 12px; }
+    .lock-card h2 { font-size: 22px; color: #facc15; margin-bottom: 10px; line-height: 1.4; }
+    .lock-card p { font-size: 14px; color: #94a3b8; margin-bottom: 24px; line-height: 1.5; }
+    .btn-join-now {
+      display: inline-block;
+      background-color: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .btn-join-now:hover { background-color: #fde047; transform: scale(1.03); }
+
+    .code-box {
+      border-top: 1px solid #334155;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .code-box label { font-size: 13px; color: #cbd5e1; }
+    .code-row { display: flex; gap: 8px; }
+    .code-row input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .code-row input:focus { border-color: #facc15; }
+    .code-row button {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .error-msg { color: #f87171; font-size: 12px; display: none; }
+
+    /* Top Bar Web Maker */
     .topbar {
       background-color: #161e31;
       border-bottom: 1px solid #334155;
@@ -26,7 +95,7 @@
     .brand span { font-size: 12px; background: rgba(250, 204, 21, 0.15); color: #facc15; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
 
     .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    input[type="text"] {
+    .controls input[type="text"] {
       background: #0f172a;
       border: 1px solid #334155;
       color: #f8fafc;
@@ -35,9 +104,9 @@
       font-size: 13px;
       width: 170px;
     }
-    input[type="text"]:focus { outline: none; border-color: #facc15; }
+    .controls input[type="text"]:focus { outline: none; border-color: #facc15; }
 
-    button {
+    .controls button {
       border: none;
       padding: 8px 14px;
       border-radius: 8px;
@@ -46,8 +115,7 @@
       cursor: pointer;
       transition: opacity 0.15s, transform 0.1s;
     }
-    button:hover { opacity: 0.9; }
-    button:active { transform: scale(0.97); }
+    .controls button:hover { opacity: 0.9; }
     .btn-template { background: #334155; color: #f8fafc; }
     .btn-tab { background: #3b82f6; color: #ffffff; }
     .btn-download { background: #facc15; color: #0f172a; }
@@ -84,12 +152,7 @@
       resize: none;
       outline: none;
     }
-    iframe {
-      flex: 1;
-      width: 100%;
-      background: #ffffff;
-      border: none;
-    }
+    iframe { flex: 1; width: 100%; background: #ffffff; border: none; }
 
     @media (max-width: 768px) {
       body { height: auto; overflow: auto; }
@@ -100,6 +163,29 @@
 </head>
 <body>
 
+  <!-- LAYAR JIKA BELUM JOIN KUSTOCHARTS -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2>Uh Oh! Kamu belum join Kustocharts, Silahkan join terlebih dahulu</h2>
+      <p>Fitur Kustomku Web Maker hanya terbuka untuk tester yang sudah mendaftar dan disetujui admin.</p>
+      
+      <a class="btn-join-now" href="https://docs.google.com/forms/d/e/1FAIpQLSdR0G4e95Q4swRbkkVG8CGBarJ-LSdQkZTWUJyl3lQNkNd1Jg/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+        Join Kustocharts Sekarang ↗
+      </a>
+
+      <div class="code-box">
+        <label for="accessCodeInput">Sudah disetujui admin? Masukkan <strong>Kode Akses Tester</strong>:</label>
+        <div class="code-row">
+          <input type="password" id="accessCodeInput" placeholder="Masukkan kode..." onkeydown="if(event.key==='Enter') checkAccess()">
+          <button onclick="checkAccess()">Masuk</button>
+        </div>
+        <span class="error-msg" id="errorMsg">Kode salah! Silakan daftar dulu atau cek pesan dari admin.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAMPILAN BIASA JIKA SUDAH JOIN -->
   <div class="topbar">
     <div class="brand">
       <img src="favicon.png" alt="Logo" onerror="this.style.display='none'">
@@ -116,7 +202,6 @@
   </div>
 
   <div class="workspace">
-    <!-- Kolom Kiri: Editor Kode -->
     <div class="pane editor-pane">
       <div class="pane-header">
         <span>KODE HTML / CSS / JS</span>
@@ -125,7 +210,6 @@
       <textarea id="codeEditor" spellcheck="false" oninput="updatePreview()"></textarea>
     </div>
 
-    <!-- Kolom Kanan: Live Preview -->
     <div class="pane">
       <div class="pane-header">
         <span>HASIL WEB (LIVE PREVIEW)</span>
@@ -136,6 +220,27 @@
   </div>
 
   <script>
+    // KODE RAHASIA ADMIN & TESTER (Bisa kamu ganti sesukamu)
+    const KODE_RAHASIA = "67001";
+
+    const lockScreen = document.getElementById('lockScreen');
+    const errorMsg = document.getElementById('errorMsg');
+
+    // Cek apakah user sudah pernah memasukkan kode sebelumnya
+    if (localStorage.getItem('kustocharts_joined') === 'true') {
+      lockScreen.style.display = 'none';
+    }
+
+    function checkAccess() {
+      const input = document.getElementById('accessCodeInput').value.trim();
+      if (input === KODE_RAHASIA) {
+        localStorage.setItem('kustocharts_joined', 'true');
+        lockScreen.style.display = 'none';
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
     const defaultCode = `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -185,9 +290,7 @@
     const editor = document.getElementById('codeEditor');
     const preview = document.getElementById('previewFrame');
 
-    function updatePreview() {
-      preview.srcdoc = editor.value;
-    }
+    function updatePreview() { preview.srcdoc = editor.value; }
 
     function loadTemplate() {
       if (confirm('Ganti isi editor dengan template awal?')) {
@@ -198,8 +301,7 @@
 
     function openInNewTab() {
       const blob = new Blob([editor.value], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      window.open(url, '_blank');
+      window.open(URL.createObjectURL(blob), '_blank');
     }
 
     function downloadHTML() {
@@ -212,9 +314,8 @@
       a.click();
     }
 
-    // Jalankan pertama kali saat dibuka
     editor.value = defaultCode;
     updatePreview();
-  </script>
+</script>
 </body>
 </html>
